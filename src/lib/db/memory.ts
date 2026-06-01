@@ -50,13 +50,13 @@ const seeded: AppStore = {
   events: [],
 };
 
-declare global {
-    var __solelensStore: AppStore | undefined;
-}
+const globalStore = globalThis as typeof globalThis & {
+  __solelensStore?: AppStore;
+};
 
-export const store = globalThis.__solelensStore ?? seeded;
-if (!globalThis.__solelensStore) {
-  globalThis.__solelensStore = store;
+export const store = globalStore.__solelensStore ?? seeded;
+if (!globalStore.__solelensStore) {
+  globalStore.__solelensStore = store;
 }
 
 export const newId = (prefix: string) => `${prefix}_${crypto.randomUUID()}`;

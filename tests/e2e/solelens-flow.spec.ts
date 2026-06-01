@@ -31,7 +31,7 @@ test("sign in, create product, analyze, edit listing, and export", async ({ page
   expect(downloadResponse.headers()["content-type"]).toContain("text/csv");
 });
 
-test("mobile capture page renders", async ({ page, browserName }, testInfo) => {
+test("mobile capture page renders", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile-chromium", "mobile-only test");
 
   await page.goto("/signin");
@@ -39,5 +39,4 @@ test("mobile capture page renders", async ({ page, browserName }, testInfo) => {
   await page.goto("/products/new");
 
   await expect(page.getByRole("heading", { name: "New Product Capture" })).toBeVisible();
-  expect(browserName).toBeTruthy();
 });

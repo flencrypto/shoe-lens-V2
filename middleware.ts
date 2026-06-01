@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE } from "@/lib/auth/session";
 
-const protectedPaths = ["/dashboard", "/products", "/listings", "/inventory", "/connectors", "/settings", "/api"]; 
+const protectedPaths = ["/dashboard", "/products", "/listings", "/inventory", "/connectors", "/settings", "/api"];
 const publicApiPaths = ["/api/auth/signin", "/api/auth/signout"];
 
 export function middleware(request: NextRequest) {

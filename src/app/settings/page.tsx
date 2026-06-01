@@ -6,7 +6,7 @@ export default function SettingsPage() {
       <Sidebar />
       <section className="flex-1 p-4">
         <h1 className="mb-3 text-2xl font-semibold">Settings & Billing</h1>
-        <div className="grid gap-3 md:grid-cols-3 text-sm">
+        <div className="grid gap-3 text-sm md:grid-cols-3">
           <article className="rounded border border-zinc-200 bg-white p-3">
             <h2 className="font-semibold">Free</h2>
             <p>20 analyses/month · manual export</p>

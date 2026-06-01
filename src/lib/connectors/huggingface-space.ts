@@ -15,8 +15,7 @@ export class HuggingFaceSpaceConnector implements Connector {
   }
 
   async sync(input: SyncInput): Promise<SyncResult> {
-    void input;
-    return { synced: 1 };
+    return { synced: input.workspaceId ? 1 : 0 };
   }
 
   async publishListing(input: PublishListingInput): Promise<PublishResult> {
